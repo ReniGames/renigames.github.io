@@ -55,9 +55,10 @@
   };
   const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
   if (root && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe(root);
+    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; if (heroVisible) request(); }).observe(root);
   }
   addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', request, { passive: true });
   reduceMotion.addEventListener?.('change', () => layers.forEach((el) => { el.style.transform = ''; }));
   request();
 

@@ -215,7 +215,7 @@ figure { margin: 0; }
 .stats strong { display: block; font: 700 1.6rem/1 var(--font-display); }
 .stats span { display: block; margin-top: .35rem; color: var(--dim); font-size: .85rem; font-weight: 700; }
 
-.phones { position: relative; display: flex; justify-content: center; align-items: center; min-height: clamp(380px, 70vw, 600px); perspective: 1400px; }
+.phones { position: relative; display: flex; justify-content: center; align-items: center; min-height: clamp(360px, 60vw, 600px); padding-block: 1rem; perspective: 1400px; }
 .phone {
   --rot: 0deg; --tx: 0px; --ty: 0px; --rx: 0deg; --ry: 0deg;
   position: relative; width: clamp(150px, 40vw, 240px); padding: 8px; border-radius: 34px;
