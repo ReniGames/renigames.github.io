@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://renigames.github.io/sitemap.xml

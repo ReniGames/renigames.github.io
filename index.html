@@ -2,35 +2,351 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ReniGames</title>
-<meta name="description" content="ReniGames makes cozy, polished puzzle games for mobile.">
-<style>
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #3b2f57; background: linear-gradient(#ffe3f1, #efe4ff 50%, #d3ecff); min-height: 100vh; }
-  main { max-width: 760px; margin: 0 auto; padding: 64px 24px; }
-  h1 { font-size: 44px; margin: 0 0 8px; color: #4a3b6b; }
-  p.lead { font-size: 19px; margin: 0 0 48px; }
-  .game { display: flex; gap: 24px; align-items: center; background: #fff; border-radius: 28px; padding: 24px; box-shadow: 0 10px 0 rgba(74,59,107,.08); }
-  .game img { width: 112px; height: 112px; border-radius: 26px; }
-  .game h2 { margin: 0 0 6px; color: #4a3b6b; }
-  .game p { margin: 0 0 10px; }
-  a { color: #7a4fd6; }
-  footer { margin-top: 56px; font-size: 14px; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReniGames: cozy, polished puzzle games for mobile</title>
+<meta name="description" content="ReniGames is an independent studio making cozy, polished puzzle games for your phone. Our first game, Jelly Home, is coming soon to Google Play.">
+<link rel="canonical" href="https://renigames.github.io/">
+<meta name="theme-color" content="#140d24">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ReniGames">
+<meta property="og:title" content="ReniGames: cozy, polished puzzle games">
+<meta property="og:description" content="Slide jellies, mix new colors and bring every jelly home. Jelly Home is coming soon to Google Play.">
+<meta property="og:url" content="https://renigames.github.io/">
+<meta property="og:image" content="https://renigames.github.io/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jelly Home logo with four smiling jellies">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ReniGames: cozy, polished puzzle games">
+<meta name="twitter:description" content="Jelly Home, a color mixing puzzle, is coming soon to Google Play.">
+<meta name="twitter:image" content="https://renigames.github.io/assets/og-image.jpg">
+
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<link rel="preload" href="assets/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/dusk-back-960.webp" as="image" type="image/webp"
+      imagesrcset="assets/img/dusk-back-960.webp 960w, assets/img/dusk-back-1920.webp 1920w" imagesizes="100vw">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/js/site.js" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://renigames.github.io/#org",
+      "name": "ReniGames",
+      "url": "https://renigames.github.io/",
+      "logo": "https://renigames.github.io/assets/icon-512.png",
+      "email": "renigames.dev@gmail.com",
+      "description": "Independent studio making cozy, polished puzzle games for mobile."
+    },
+    {
+      "@type": "VideoGame",
+      "name": "Jelly Home: Color Mix Puzzle",
+      "url": "https://renigames.github.io/#jelly-home",
+      "image": "https://renigames.github.io/assets/og-image.jpg",
+      "description": "Slide jellies, mix new colors and bring every jelly home. 84 levels across 7 worlds and a fresh daily puzzle.",
+      "genre": ["Puzzle", "Casual"],
+      "gamePlatform": "Android",
+      "operatingSystem": "Android",
+      "applicationCategory": "Game",
+      "publisher": { "@id": "https://renigames.github.io/#org" },
+      "author": { "@id": "https://renigames.github.io/#org" }
+    }
+  ]
+}
+</script>
 </head>
 <body>
-<main>
-  <h1>ReniGames</h1>
-  <p class="lead">Cozy, polished puzzle games for mobile.</p>
-  <div class="game">
-    <img src="jelly-home/icon.png" alt="Jelly Home icon">
-    <div>
-      <h2>Jelly Home</h2>
-      <p>Slide jellies, mix new colors and bring every jelly home. Coming soon to Google Play.</p>
-      <a href="jelly-home/privacy.html">Privacy policy</a>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+  <div class="nav__inner">
+    <a class="brand" href="/" aria-label="ReniGames home">
+      <img class="brand__mark" src="assets/img/jelly-4.webp" alt="" width="300" height="270">
+      <span class="brand__name">Reni<span>Games</span></span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
+      <span class="sr-only">Menu</span><span class="nav__burger" aria-hidden="true"></span>
+    </button>
+    <nav id="nav-menu" class="nav__menu" aria-label="Main">
+      <a href="#jelly-home">Jelly Home</a>
+      <a href="#games">Games</a>
+      <a href="#studio">Studio</a>
+      <a class="nav__cta" href="#contact">Contact</a>
+    </nav>
   </div>
-  <footer>Contact: <a href="mailto:renigames.dev@gmail.com">renigames.dev@gmail.com</a></footer>
+</header>
+
+<main id="main">
+
+  <!-- HERO: layered dusk forest with scroll parallax -->
+  <section class="hero" aria-labelledby="hero-title" data-parallax-root>
+    <div class="hero__scene" aria-hidden="true">
+      <img class="layer layer--back" data-speed="0.15"
+           src="assets/img/dusk-back-960.webp"
+           srcset="assets/img/dusk-back-960.webp 960w, assets/img/dusk-back-1920.webp 1920w"
+           sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high">
+      <div class="layer layer--glow" data-speed="0.25"></div>
+      <img class="layer layer--front" data-speed="0.4"
+           src="assets/img/dusk-front-960.webp"
+           srcset="assets/img/dusk-front-960.webp 960w, assets/img/dusk-front-1920.webp 1920w"
+           sizes="100vw" width="1920" height="1080" alt="">
+      <div class="motes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero__jellies" data-speed="-0.12">
+        <img class="jelly j1" src="assets/img/jelly-0.webp" width="297" height="252" alt="">
+        <img class="jelly j2" src="assets/img/jelly-1.webp" width="297" height="278" alt="">
+        <img class="jelly j3" src="assets/img/jelly-2.webp" width="300" height="260" alt="">
+        <img class="jelly j4" src="assets/img/jelly-3.webp" width="298" height="301" alt="">
+        <img class="jelly j5" src="assets/img/jelly-4.webp" width="300" height="270" alt="">
+      </div>
+      <div class="hero__fade"></div>
+    </div>
+
+    <div class="hero__content wrap">
+      <p class="eyebrow">Independent game studio</p>
+      <h1 id="hero-title" class="display">Small games,<br><span class="gradient-text">made with big&nbsp;care.</span></h1>
+      <p class="lead">We craft cozy, polished puzzle games for your phone. Squishy to touch, fair to solve and full of color.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#jelly-home">Meet Jelly Home</a>
+        <a class="btn btn--ghost" href="#studio">About the studio</a>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#jelly-home" aria-label="Scroll to Jelly Home"><span aria-hidden="true"></span></a>
+  </section>
+
+  <!-- FEATURED GAME -->
+  <section id="jelly-home" class="section featured" aria-labelledby="jh-title">
+    <div class="wrap featured__grid">
+      <div class="featured__copy reveal">
+        <p class="eyebrow">Our first game</p>
+        <div class="game-id">
+          <img class="game-id__icon" src="assets/img/jelly-home-icon.webp" width="256" height="256" alt="Jelly Home app icon">
+          <div>
+            <h2 id="jh-title" class="h2">Jelly Home</h2>
+            <p class="game-id__sub">Color Mix Puzzle</p>
+          </div>
+        </div>
+        <span class="badge"><span class="badge__dot" aria-hidden="true"></span>Coming soon to Google Play</span>
+        <p class="body-lg">Slide the jellies, mix their colors and bring every one of them home. Push a red jelly into a blue one and, squish, a purple jelly is born. Every house wants its own color, so plan which two jellies meet, and where.</p>
+
+        <ul class="stats" aria-label="Jelly Home at a glance">
+          <li><strong data-count="84">84</strong><span>levels</span></li>
+          <li><strong data-count="7">7</strong><span>worlds</span></li>
+          <li><strong>Daily</strong><span>fresh puzzle</span></li>
+          <li><strong>Offline</strong><span>no account</span></li>
+        </ul>
+
+        <div class="actions">
+          <!-- Store link: when the listing is live, replace this <span> with
+               <a class="store" href="https://play.google.com/store/apps/details?id=com.renigames.jellyhome"> … </a>
+               and drop the "store--soon" class. -->
+          <span class="store store--soon" aria-disabled="true">
+            <svg class="store__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>
+            <span class="store__text"><small>Coming soon on</small>Google Play</span>
+          </span>
+          <a class="btn btn--ghost" href="jelly-home/privacy.html">Privacy policy</a>
+        </div>
+      </div>
+
+      <div class="phones reveal" aria-label="Jelly Home screenshots" role="group">
+        <figure class="phone phone--left" data-tilt>
+          <img src="assets/img/shot-02-map-360.webp" srcset="assets/img/shot-02-map-360.webp 360w, assets/img/shot-02-map-720.webp 720w"
+               sizes="(min-width: 960px) 240px, 40vw" width="720" height="1280" loading="lazy" decoding="async"
+               alt="World map with a winding path of level bubbles in the Paint Factory">
+        </figure>
+        <figure class="phone phone--center" data-tilt>
+          <img src="assets/img/shot-01-title-360.webp" srcset="assets/img/shot-01-title-360.webp 360w, assets/img/shot-01-title-720.webp 720w"
+               sizes="(min-width: 960px) 280px, 52vw" width="720" height="1280" loading="lazy" decoding="async"
+               alt="Jelly Home title screen with four jellies and a Play button">
+        </figure>
+        <figure class="phone phone--right" data-tilt>
+          <img src="assets/img/shot-03-mix-360.webp" srcset="assets/img/shot-03-mix-360.webp 360w, assets/img/shot-03-mix-720.webp 720w"
+               sizes="(min-width: 960px) 240px, 40vw" width="720" height="1280" loading="lazy" decoding="async"
+               alt="A puzzle board where blue and yellow jellies are about to mix">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR MIXING -->
+  <section class="section mix" aria-labelledby="mix-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">How it plays</p>
+        <h2 id="mix-title" class="h2">Two jellies meet. <span class="gradient-text">A new color is born.</span></h2>
+        <p class="body-lg">Swipe and every jelly slides at once. Mix them on the way and guide each one to the house of its color.</p>
+      </div>
+      <ol class="equations">
+        <li class="eq reveal" style="--result:#c35bd9">
+          <img class="eq__a" src="assets/img/jelly-0.webp" width="297" height="252" alt="Red jelly" loading="lazy">
+          <span class="eq__op" aria-hidden="true">+</span>
+          <img class="eq__b" src="assets/img/jelly-1.webp" width="297" height="278" alt="Blue jelly" loading="lazy">
+          <span class="eq__op" aria-hidden="true">=</span>
+          <img class="eq__r" src="assets/img/jelly-4.webp" width="300" height="270" alt="Purple jelly" loading="lazy">
+          <p class="eq__label">Red + Blue = <strong>Purple</strong></p>
+        </li>
+        <li class="eq reveal" style="--result:#3fcf6a">
+          <img class="eq__a" src="assets/img/jelly-1.webp" width="297" height="278" alt="Blue jelly" loading="lazy">
+          <span class="eq__op" aria-hidden="true">+</span>
+          <img class="eq__b" src="assets/img/jelly-2.webp" width="300" height="260" alt="Yellow jelly" loading="lazy">
+          <span class="eq__op" aria-hidden="true">=</span>
+          <img class="eq__r" src="assets/img/jelly-3.webp" width="298" height="301" alt="Green jelly" loading="lazy">
+          <p class="eq__label">Blue + Yellow = <strong>Green</strong></p>
+        </li>
+        <li class="eq reveal" style="--result:#ff9a3c">
+          <img class="eq__a" src="assets/img/jelly-0.webp" width="297" height="252" alt="Red jelly" loading="lazy">
+          <span class="eq__op" aria-hidden="true">+</span>
+          <img class="eq__b" src="assets/img/jelly-2.webp" width="300" height="260" alt="Yellow jelly" loading="lazy">
+          <span class="eq__op" aria-hidden="true">=</span>
+          <img class="eq__r" src="assets/img/jelly-5.webp" width="300" height="260" alt="Orange jelly" loading="lazy">
+          <p class="eq__label">Red + Yellow = <strong>Orange</strong></p>
+        </li>
+      </ol>
+
+      <ul class="features">
+        <li class="feature reveal"><h3>Every color has a power</h3><p>Ruby bonks grumpy Gloomies, Splash freezes them and Sunny floats through bubbles. Mixed jellies get both.</p></li>
+        <li class="feature reveal"><h3>Fair by design</h3><p>All 84 levels are checked by a solver, so every puzzle can be solved and every new idea matters.</p></li>
+        <li class="feature reveal"><h3>A hint when you need it</h3><p>Stuck? A friendly hint shows you exactly where to swipe. Short levels, perfect for a quick break.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- WORLDS -->
+  <section class="section worlds" aria-labelledby="worlds-title">
+    <div class="wrap section-head reveal">
+      <p class="eyebrow">Seven worlds</p>
+      <h2 id="worlds-title" class="h2">From Candy Meadow to Starry Night.</h2>
+      <p class="body-lg">Each world brings a new idea: sticky floors, paint puddles, arrows, portals, color gates, bubbles and stubborn mud.</p>
+    </div>
+    <ol class="rail" tabindex="0" aria-label="Jelly Home worlds, scroll sideways">
+      <li class="world"><img src="assets/img/world-0.webp" width="360" height="640" alt="" loading="lazy"><span class="world__n">01</span><h3>Candy Meadow</h3></li>
+      <li class="world"><img src="assets/img/world-1.webp" width="360" height="640" alt="" loading="lazy"><span class="world__n">02</span><h3>Gooey Garden</h3></li>
+      <li class="world"><img src="assets/img/world-2.webp" width="360" height="640" alt="" loading="lazy"><span class="world__n">03</span><h3>Paint Factory</h3></li>
+      <li class="world"><img src="assets/img/world-3.webp" width="360" height="640" alt="" loading="lazy"><span class="world__n">04</span><h3>Twisty Woods</h3></li>
+      <li class="world"><img src="assets/img/world-4.webp" width="360" height="640" alt="" loading="lazy"><span class="world__n">05</span><h3>Mystic Grove</h3></li>
+      <li class="world"><img src="assets/img/world-5.webp" width="360" height="640" alt="" loading="lazy"><span class="world__n">06</span><h3>Rainbow Gates</h3></li>
+      <li class="world"><img src="assets/img/world-6.webp" width="360" height="640" alt="" loading="lazy"><span class="world__n">07</span><h3>Starry Night</h3></li>
+    </ol>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section gallery" aria-labelledby="gallery-title">
+    <div class="wrap section-head reveal">
+      <p class="eyebrow">Screenshots</p>
+      <h2 id="gallery-title" class="h2">Juicy, squishy, <span class="gradient-text">a little bit sneaky.</span></h2>
+      <p class="body-lg">Watch out for Gloomies: guards that stare and walkers that pace. Meet every friend and foe in your Jellypedia.</p>
+    </div>
+    <ul class="rail rail--shots" tabindex="0" aria-label="More screenshots, scroll sideways">
+      <li><img src="assets/img/shot-04-gloomy-360.webp" srcset="assets/img/shot-04-gloomy-360.webp 360w, assets/img/shot-04-gloomy-720.webp 720w" sizes="260px" width="720" height="1280" loading="lazy" decoding="async" alt="A Gloomy guard blocks the path of a red jelly"></li>
+      <li><img src="assets/img/shot-05-patrol-360.webp" srcset="assets/img/shot-05-patrol-360.webp 360w, assets/img/shot-05-patrol-720.webp 720w" sizes="260px" width="720" height="1280" loading="lazy" decoding="async" alt="A walking Gloomy patrols the board at sunset"></li>
+      <li><img src="assets/img/shot-06-freeze-360.webp" srcset="assets/img/shot-06-freeze-360.webp 360w, assets/img/shot-06-freeze-720.webp 720w" sizes="260px" width="720" height="1280" loading="lazy" decoding="async" alt="A blue jelly freezes a Gloomy in the forest"></li>
+      <li><img src="assets/img/shot-07-jellypedia-360.webp" srcset="assets/img/shot-07-jellypedia-360.webp 360w, assets/img/shot-07-jellypedia-720.webp 720w" sizes="260px" width="720" height="1280" loading="lazy" decoding="async" alt="The Jellypedia showing nine jelly friends"></li>
+      <li><img src="assets/img/shot-08-win-360.webp" srcset="assets/img/shot-08-win-360.webp 360w, assets/img/shot-08-win-720.webp 720w" sizes="260px" width="720" height="1280" loading="lazy" decoding="async" alt="A Perfect screen with three gold stars"></li>
+    </ul>
+  </section>
+
+  <!-- GAMES -->
+  <section id="games" class="section games" aria-labelledby="games-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Games</p>
+        <h2 id="games-title" class="h2">Our games</h2>
+      </div>
+      <ul class="cards">
+        <li class="card card--game reveal">
+          <img class="card__art" src="assets/img/jelly-home-feature-640.webp"
+               srcset="assets/img/jelly-home-feature-640.webp 640w, assets/img/jelly-home-feature-1024.webp 1024w"
+               sizes="(min-width: 960px) 560px, 92vw" width="1024" height="500" loading="lazy" decoding="async" alt="Jelly Home artwork with four jellies">
+          <div class="card__body">
+            <div class="card__meta"><span class="tag">Puzzle</span><span class="tag">Android</span><span class="tag tag--soon">Coming soon</span></div>
+            <h3 class="h3">Jelly Home: Color Mix Puzzle</h3>
+            <p>A cozy sliding puzzle where jellies blend into new colors. 84 levels, 7 worlds and a daily puzzle.</p>
+            <div class="card__links">
+              <a class="link-arrow" href="#jelly-home">Discover the game</a>
+              <a class="link-arrow" href="jelly-home/privacy.html">Privacy policy</a>
+            </div>
+          </div>
+        </li>
+        <li class="card card--lab reveal">
+          <div class="lab" aria-hidden="true">
+            <img class="lab__gloomy" src="assets/img/gloomy.webp" width="297" height="272" alt="">
+          </div>
+          <div class="card__body">
+            <div class="card__meta"><span class="tag">In the lab</span></div>
+            <h3 class="h3">Something new is brewing</h3>
+            <p>We are prototyping our next puzzle. Want to hear about it first? Drop us a line.</p>
+            <div class="card__links"><a class="link-arrow" href="#contact">Get in touch</a></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STUDIO -->
+  <section id="studio" class="section studio" aria-labelledby="studio-title">
+    <div class="wrap studio__grid">
+      <div class="reveal">
+        <p class="eyebrow">The studio</p>
+        <h2 id="studio-title" class="h2">We would rather make one great game than ten forgettable ones.</h2>
+        <p class="body-lg">ReniGames is a small, independent studio. We build mobile games for Android first and polish every tap until it feels good in your hands.</p>
+      </div>
+      <ul class="principles">
+        <li class="principle reveal"><span class="principle__n">01</span><h3>Polish from the first tap</h3><p>Characterful art, a calm palette, sound that fits, and jellies that squish and stretch at a smooth 60 fps.</p></li>
+        <li class="principle reveal"><span class="principle__n">02</span><h3>Fair, clever puzzles</h3><p>New mechanics are taught one step at a time, and every level is verified by a solver before it ships.</p></li>
+        <li class="principle reveal"><span class="principle__n">03</span><h3>Respect for players</h3><p>No account, plays offline, progress stays on your device. Rewarded videos are always optional.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact" aria-labelledby="contact-title">
+    <div class="wrap contact__inner reveal">
+      <img class="contact__jelly" src="assets/img/jelly-2.webp" width="300" height="260" alt="" aria-hidden="true">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-title" class="display display--sm">Say hello.</h2>
+      <p class="body-lg">Player feedback, press, partnerships or just a kind word. We read everything.</p>
+      <div class="contact__mail">
+        <a class="mail" href="mailto:renigames.dev@gmail.com">renigames.dev@gmail.com</a>
+        <button class="copy" type="button" data-copy="renigames.dev@gmail.com">Copy</button>
+        <span class="copy__status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section id="privacy" class="section privacy" aria-labelledby="privacy-title">
+    <div class="wrap privacy__inner reveal">
+      <h2 id="privacy-title" class="h3">Privacy, plainly</h2>
+      <p>This website uses no cookies, no analytics and no trackers. Fonts and images are served from this site. For what our games do, read each game's policy.</p>
+      <a class="link-arrow" href="jelly-home/privacy.html">Jelly Home privacy policy</a>
+    </div>
+  </section>
 </main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <a class="brand" href="/" aria-label="ReniGames home">
+      <img class="brand__mark" src="assets/img/jelly-4.webp" alt="" width="300" height="270" loading="lazy">
+      <span class="brand__name">Reni<span>Games</span></span>
+    </a>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#jelly-home">Jelly Home</a>
+      <a href="jelly-home/privacy.html">Jelly Home privacy</a>
+      <a href="#privacy">Website privacy</a>
+      <a href="credits.html">Credits</a>
+      <a href="mailto:renigames.dev@gmail.com">Email</a>
+    </nav>
+    <p class="footer__legal">© 2026 ReniGames. Google Play is a trademark of Google LLC.</p>
+  </div>
+</footer>
 </body>
 </html>
