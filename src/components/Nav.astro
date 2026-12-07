@@ -1,0 +1,70 @@
+---
+interface Props { tone?: 'light' | 'dark' }
+const { tone = 'light' } = Astro.props;
+const path = Astro.url.pathname;
+const links = [
+  { href: '/games/', label: 'Games' },
+  { href: '/#studio', label: 'Studio' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+<header class:list={['nav', `nav--${tone}`]} data-nav>
+  <div class="nav__bar wrap">
+    <a class="logo" href="/" aria-label="ReniGames, home">
+      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c6.6 0 12 4.9 12 11.6 0 6.3-4 10.4-12 10.4S4 21.9 4 15.6C4 8.9 9.4 4 16 4Z" fill="currentColor"/><circle cx="12" cy="15" r="2" fill="var(--logo-eye)"/><circle cx="20" cy="15" r="2" fill="var(--logo-eye)"/></svg>
+      <span>ReniGames</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      {links.map((l) => <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+    <a class="nav__cta" href="/jelly-home/">Jelly Home <span aria-hidden="true">↗</span></a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <span class="nav__toggle-label">Menu</span>
+    </button>
+  </div>
+  <div id="menu" class="menu" data-menu hidden>
+    <nav class="wrap" aria-label="Mobile">
+      <ol class="menu__list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/games/">Games</a></li>
+        <li><a href="/jelly-home/">Jelly Home</a></li>
+        <li><a href="/#studio">Studio</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ol>
+      <a class="menu__mail" href="mailto:renigames.dev@gmail.com">renigames.dev@gmail.com</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav { --fg: var(--ink); --logo-eye: var(--paper); position: fixed; inset: 0 0 auto; z-index: 100; color: var(--fg); transition: transform .7s var(--ease), background-color .5s, color .5s; }
+  .nav--dark { --fg: var(--on-night); --logo-eye: var(--night); }
+  .nav.is-scrolled { --fg: var(--ink); --logo-eye: var(--paper); background: rgb(244 241 234 / .82); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 1px 0 var(--line); }
+  .nav.is-hidden { transform: translateY(-100%); }
+  .nav__bar { display: flex; align-items: center; gap: 2rem; height: var(--nav-h); }
+  .logo { display: inline-flex; align-items: center; gap: .55rem; margin-right: auto; font-size: 1.15rem; font-weight: 620; letter-spacing: -.035em; text-decoration: none; }
+  .logo__mark { width: 26px; height: 26px; transition: transform .8s var(--ease); }
+  .logo:hover .logo__mark { transform: scale(1.12, .9) translateY(2px); }
+  .nav__links { display: flex; gap: 2rem; }
+  .nav__links a, .nav__cta { position: relative; font-size: .95rem; font-weight: 500; text-decoration: none; }
+  .nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .6s var(--ease); }
+  .nav__links a:hover::after, .nav__links a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+  .nav__cta { display: inline-flex; align-items: center; gap: .4rem; height: 40px; padding: 0 1rem; border-radius: 999px; box-shadow: inset 0 0 0 1px currentColor; transition: background-color .4s, color .4s; }
+  .nav__cta:hover { background: var(--fg); color: var(--paper); }
+  .nav--dark:not(.is-scrolled) .nav__cta:hover { color: var(--night); }
+  .nav__toggle { display: none; }
+  .menu[hidden] { display: none; }
+
+  @media (max-width: 860px) {
+    .nav__links, .nav__cta { display: none; }
+    .nav__toggle { display: inline-flex; align-items: center; height: 40px; padding: 0 1.1rem; border: 0; border-radius: 999px; background: var(--fg); color: var(--paper); font-size: .95rem; font-weight: 550; cursor: pointer; }
+    .nav--dark:not(.is-scrolled) .nav__toggle { color: var(--night); }
+    .nav.is-open { --fg: var(--ink); --logo-eye: var(--paper); background: var(--paper); }
+    .nav.is-open .nav__toggle { color: var(--paper); }
+    .menu { position: fixed; inset: var(--nav-h) 0 0; z-index: -1; display: flex; padding-block: 2rem calc(2rem + env(safe-area-inset-bottom)); background: var(--paper); }
+    .menu nav { display: flex; flex-direction: column; justify-content: space-between; }
+    .menu__list { display: grid; border-top: 1px solid var(--line); }
+    .menu__list a { display: block; padding: .9rem 0; border-bottom: 1px solid var(--line); font-size: clamp(2rem, 9vw, 2.8rem); font-weight: 560; letter-spacing: -.045em; line-height: 1.05; text-decoration: none; }
+    .menu__mail { font-weight: 500; color: var(--muted); }
+  }
+</style>

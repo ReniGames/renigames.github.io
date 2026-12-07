@@ -1,46 +1,67 @@
 # renigames.github.io
 
-ReniGames studio website and game privacy policies. Plain static HTML, CSS and a small vanilla JS file, served by GitHub Pages from `main` (no build step).
+The ReniGames studio website: <https://renigames.github.io>.
+
+Built with [Astro](https://astro.build) (static output), [GSAP](https://gsap.com) with ScrollTrigger, and [Lenis](https://lenis.darkroom.engineering) smooth scroll. It is deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
 ## Do not move or edit
 
-These URLs are used by AdMob, the Jelly Home app and its store listing:
+AdMob, the Jelly Home app and its store listing use these URLs:
 
-- `app-ads.txt` → https://renigames.github.io/app-ads.txt
-- `jelly-home/privacy.html` → https://renigames.github.io/jelly-home/privacy.html
-- `jelly-home/icon.png`
+| File | URL |
+|---|---|
+| `app-ads.txt` | https://renigames.github.io/app-ads.txt |
+| `jelly-home/privacy.html` | https://renigames.github.io/jelly-home/privacy.html |
+| `jelly-home/icon.png` | https://renigames.github.io/jelly-home/icon.png |
 
-`tools/check.py` fails if any of them differ from `origin/main`.
+They live at the repo root, outside `src/` and `public/`. The `protectedFiles()` integration in `astro.config.mjs` copies them into `dist/` byte for byte, and the build fails if a page would take their path. `tools/check.py` fails CI if the copies in `dist/` differ from `origin/main`.
+
+## Commands
+
+| Command | What |
+|---|---|
+| `npm ci` | Install |
+| `npm run dev` | Dev server at http://localhost:4321 |
+| `npm run build` | Build to `dist/` |
+| `npm run check` | Build, then run `tools/check.py` |
+| `npx html-validate "dist/**/*.html"` | HTML validation (also runs in CI) |
+
+CI (`.github/workflows/site-checks.yml`) runs the build, `tools/check.py`, html-validate and Lighthouse (mobile) on every PR.
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `index.html` | Home: hero with parallax, Jelly Home, worlds, screenshots, games, studio, contact, privacy |
-| `credits.html` | Art, font and license credits |
-| `404.html` | Not found page (root-relative paths, served at any URL) |
-| `assets/css/site.css` | All styles (design tokens at the top) |
-| `assets/js/site.js` | Nav, scroll reveal, parallax, tilt, copy email. Optional: the page works without it |
-| `assets/img/` | WebP images built by `tools/build_assets.py` |
-| `assets/fonts/` | Fredoka and Nunito (SIL OFL 1.1) |
-| `tools/` | Asset build and site checks |
+| `src/content/games/*.md` | One file per game: the single source for the home page, `/games/` and `/<slug>/` |
+| `src/content.config.ts` | Game schema (zod). A `released` game must have a `storeUrl` |
+| `src/pages/index.astro` | Home: hero, parallax stage, pinned story, games index, studio, contact, privacy |
+| `src/pages/[slug]/index.astro` | Game page template |
+| `src/pages/games/index.astro` | All games |
+| `src/pages/credits.astro`, `404.astro` | Credits, not found |
+| `src/layouts/Base.astro` | Head, SEO, Open Graph, JSON-LD, nav, footer |
+| `src/components/` | Nav, Footer, Button, StatusPill, StoreButton |
+| `src/styles/global.css` | Design tokens and shared components |
+| `src/scripts/motion.ts` | All motion. Respects `prefers-reduced-motion`; pages read fine without JS |
+| `src/assets/` | Source images (Astro converts them to AVIF and WebP) |
+| `public/` | Favicons, OG image, manifest, robots.txt, font licenses |
 
-## Working on it
+## Add a game
 
-```
-python tools/build_assets.py ../jelly-home   # rebuild images from the game repo
-python tools/check.py                        # run before every PR
-python -m http.server 8765                   # preview at http://127.0.0.1:8765
-```
+1. Put its art in `src/assets/games/<slug>/` (icon, cover, screenshots, optional world images).
+2. Copy `src/content/games/jelly-home.md` to `src/content/games/<slug>.md` and fill it in. Set `order` to place it in lists.
+3. Publish its privacy policy as a plain HTML file at `<slug>/privacy.html` at the repo root, add it to `PROTECTED` in `astro.config.mjs` and `tools/check.py`, and set `privacyUrl`.
+4. `npm run check`. The page appears at `/<slug>/`.
 
-CI (`.github/workflows/site-checks.yml`) runs the checks, html-validate and Lighthouse on every PR.
+## Go live on Google Play
 
-## When Jelly Home is live on Google Play
+In the game's md file, set `status: released` and `storeUrl: https://play.google.com/store/apps/details?id=…`. The store button turns into a live link everywhere.
 
-In `index.html`, replace the `store--soon` `<span>` with the link in the comment above it, and change the "Coming soon" badge and tag.
+## Move to renigames.com
 
-## Moving to renigames.com
+1. Change `SITE` in `astro.config.mjs` (canonical URLs, Open Graph, sitemap and JSON-LD all follow it).
+2. Add `public/CNAME` containing `renigames.com` and set the custom domain under Settings → Pages.
+3. AdMob reads `app-ads.txt` from the developer website in the Play listing: update that field too, and keep the old URLs working until the listing points at the new domain.
 
-1. Add a `CNAME` file containing `renigames.com` and set the domain in the repo's Pages settings (DNS: GitHub Pages A/AAAA records).
-2. Replace `https://renigames.github.io` with `https://renigames.com` in `index.html`, `credits.html`, `robots.txt` and `sitemap.xml` (canonical, Open Graph and JSON-LD URLs).
-3. GitHub redirects the old `github.io` addresses to the new domain, so the privacy and app-ads.txt URLs keep working. Update them in the Play listing and AdMob anyway.
+## Credits
+
+Art, font and code licenses are listed on [/credits/](https://renigames.github.io/credits/). Font licenses are in `public/licenses/`.

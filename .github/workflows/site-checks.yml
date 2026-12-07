@@ -8,23 +8,35 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-
-      - name: Site checks (protected files, links, SEO, images)
-        run: python tools/check.py
+          fetch-depth: 0 # tools/check.py compares protected files with origin/main
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Site checks (protected files, links, SEO, images)
+        env:
+          CI: "true"
+        run: python3 tools/check.py
 
       - name: HTML validation
-        run: npx --yes html-validate@9 index.html credits.html 404.html
+        run: npx --yes html-validate@9 "dist/**/*.html"
 
       - name: Lighthouse (mobile)
         uses: treosh/lighthouse-ci-action@v12

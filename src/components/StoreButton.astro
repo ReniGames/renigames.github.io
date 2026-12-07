@@ -1,0 +1,10 @@
+---
+// Google Play button. Inactive until the game entry has a storeUrl.
+interface Props { url?: string }
+const { url } = Astro.props;
+const Tag = url ? 'a' : 'span';
+---
+<Tag class:list={['store', { 'store--soon': !url }]} href={url} aria-disabled={url ? undefined : 'true'}>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.6v16.8a1 1 0 0 0 1.5.86l13.6-8.4a1 1 0 0 0 0-1.72L7.5 2.74A1 1 0 0 0 6 3.6z"/></svg>
+  <span class="store__t"><small>{url ? 'Get it on' : 'Coming soon on'}</small>Google Play</span>
+</Tag>

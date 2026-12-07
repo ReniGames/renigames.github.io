@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import gloomy from '../assets/brand/gloomy.png';
+---
+<Base title="Page not found | ReniGames" description="This page slid away. Head back to ReniGames." noindex>
+  <section class="nf">
+    <div class="wrap nf__grid">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__n">404</span> Page not found</p>
+        <h1 class="display" data-lines><span>This page</span><span><em>slid away.</em></span></h1>
+        <p class="lede">A Gloomy may have swallowed it. Let's get you back home.</p>
+        <div class="nf__actions"><Button href="/">Back to ReniGames</Button></div>
+      </div>
+      <Image class="nf__img" src={gloomy} alt="A grumpy gray Gloomy" widths={[200, 400]} sizes="240px" loading="eager" data-float />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { min-height: 92svh; display: grid; align-items: center; padding: calc(var(--nav-h) + 2rem) 0 4rem; }
+  .nf__grid { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { .nf__grid { grid-template-columns: 1fr auto; } }
+  .nf .lede { margin-top: 1.6rem; }
+  .nf__actions { margin-top: 2rem; }
+  .nf :global(.nf__img) { width: clamp(150px, 20vw, 240px); }
+</style>
