@@ -22,7 +22,7 @@ const year = 2026;
             <li><a href="/#privacy">Website privacy</a></li>
           </ul>
         </div>
-        <div>
+        <div class="footer__mail">
           <h2 class="footer__h">Say hi</h2>
           <ul><li><a href="mailto:renigames.dev@gmail.com">renigames.dev@gmail.com</a></li></ul>
         </div>
@@ -45,8 +45,11 @@ const year = 2026;
   @media (min-width: 600px) { .footer__cols { grid-template-columns: 1fr 1fr auto; } }
   .footer__h { margin-bottom: 1rem; font-size: var(--t-sm); font-weight: 500; letter-spacing: 0; color: var(--on-night-muted); }
   .footer__cols ul { display: grid; gap: .5rem; }
-  .footer__cols a { font-weight: 500; text-decoration: none; white-space: nowrap; transition: opacity .3s; }
+  .footer__cols a { font-weight: 500; text-decoration: none; transition: opacity .3s; }
   .footer__cols a:hover { opacity: .6; }
+  .footer__mail { grid-column: 1 / -1; }
+  .footer__mail a { white-space: nowrap; }
+  @media (min-width: 600px) { .footer__mail { grid-column: auto; } }
   .footer__word { margin: clamp(4rem, 9vw, 7rem) 0 0; font-size: clamp(3.5rem, 18vw, 19.5rem); font-weight: 600; line-height: .78; letter-spacing: -.07em; white-space: nowrap; text-align: center; }
   .footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 2rem; margin-top: 2rem; border-top: 1px solid rgb(244 241 234 / .14); color: var(--on-night-muted); font-size: var(--t-sm); }
 </style>

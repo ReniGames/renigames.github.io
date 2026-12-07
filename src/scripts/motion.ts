@@ -97,9 +97,13 @@ if (!reduce) {
   // words brighten as you read
   $$('[data-fill]').forEach((el) => {
     const words = el.textContent!.trim().split(/\s+/);
-    el.setAttribute('aria-label', words.join(' '));
-    el.innerHTML = words.map((w) => `<span aria-hidden="true">${w}</span>`).join(' ');
-    gsap.fromTo(el.children, { opacity: 0.14 }, {
+    const sr = document.createElement('span');
+    sr.className = 'sr-only'; sr.textContent = words.join(' ');
+    const vis = document.createElement('span');
+    vis.setAttribute('aria-hidden', 'true');
+    words.forEach((w, i) => { const s = document.createElement('span'); s.textContent = w; vis.append(s, i < words.length - 1 ? ' ' : ''); });
+    el.replaceChildren(sr, vis);
+    gsap.fromTo(vis.children, { opacity: 0.14 }, {
       opacity: 1, ease: 'none', stagger: 0.12,
       scrollTrigger: { trigger: el, start: 'top 78%', end: 'bottom 50%', scrub: true },
     });
@@ -140,7 +144,10 @@ if (!reduce) {
   });
 
   // count-ups
-  onEnter($$('[data-count]'), (el) => {
+  // the parent row is still faded out (data-reveal), so starting from 0 never flashes
+  const counts = $$('[data-count]');
+  counts.forEach((el) => { el.textContent = '0'; });
+  onEnter(counts, (el) => {
     const to = Number(el.dataset.count); const o = { v: 0 };
     gsap.to(o, { v: to, duration: 1.8, ease: EASE, onUpdate: () => { el.textContent = String(Math.round(o.v)); } });
   });
@@ -171,7 +178,7 @@ if (!reduce) {
         onUpdate: (s) => set(Math.min(steps.length - 1, Math.floor(s.progress * steps.length * 0.999))),
       });
       gsap.fromTo($('[data-device]', root), { rotate: 2, y: 30 }, { rotate: -2, y: -30, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: () => `+=${steps.length * 65}%`, scrub: true } });
-      return () => st.kill();
+      return () => { st.kill(); steps.forEach((s) => s.classList.remove('is-active')); if (bg) bg.style.backgroundColor = ''; };
     });
 
     // horizontal gallery driven by vertical scroll

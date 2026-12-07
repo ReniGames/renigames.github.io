@@ -37,7 +37,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   integrations: [
-    sitemap({ filter: (page) => !page.includes('/404') }),
+    sitemap({ filter: (page) => !/^\/404\/?$/.test(new URL(page).pathname) }),
     protectedFiles(),
   ],
   image: { responsiveStyles: false },
