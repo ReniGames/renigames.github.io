@@ -112,7 +112,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <p class="eyebrow"><span class="eyebrow__n">02</span> Screenshots</p>
         <h2 id="shots-title" class="h2">Juicy, squishy, <em>a little sneaky.</em></h2>
       </div>
-      <ul class="shots__list" data-lenis-prevent>
+      <ul class="shots__list">
         {g.screenshots.map((s, i) => (
           <li class="shot" style={`--tint:${s.tint}`}>
             <div class="shot__frame">
@@ -143,10 +143,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <p class="eyebrow"><span class="eyebrow__n">04</span> {g.worlds.length} worlds</p>
         <h2 id="worlds-title" class="h2" data-lines><span>From {g.worlds[0].name}</span><span>to <em>{g.worlds.at(-1)!.name}.</em></span></h2>
       </div>
-      <ol class="worlds__rail" tabindex="0" aria-label="Worlds, scroll sideways" data-lenis-prevent>
+      <ol class="worlds__rail" tabindex="0" aria-label="Worlds">
         {g.worlds.map((w, i) => (
           <li class="world">
-            <Image src={w.image} alt="" widths={[300, 600]} sizes="260px" loading="lazy" format="webp" />
+            <Image src={w.image} alt="" widths={[300, 600]} sizes="(min-width: 960px) 190px, 270px" loading="lazy" format="webp" />
             <div class="world__cap"><span class="num">{pad(i + 1)}</span><h3>{w.name}</h3></div>
           </li>
         ))}
@@ -225,8 +225,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .shots { height: 100vh; display: flex; align-items: center; padding: 0; }
     .shots__track { display: flex; align-items: center; gap: 5rem; padding-left: max(var(--gutter), (100vw - var(--wrap)) / 2); will-change: transform; }
     .shots__intro { flex: 0 0 24rem; padding: 0; }
-    .shots__list { overflow: visible; padding: 0 var(--gutter) 0 0; gap: 2rem; }
-    .shot { width: 340px; }
+    .shots__list { overflow: visible; padding: var(--nav-h) var(--gutter) 0 0; gap: 2rem; }
+    .shot { width: auto; }
+    .shot__frame { padding: clamp(1rem, 2.2vh, 2rem); }
+    .shot__frame :global(img) { width: auto; height: clamp(280px, 100svh - var(--nav-h) - 220px, 500px); }
   }
 
   .features__list { display: grid; margin-top: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
@@ -244,6 +246,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .world__cap { display: flex; gap: .8rem; align-items: baseline; margin-top: .9rem; }
   .world__cap span { font-size: var(--t-sm); color: var(--muted); }
   .world__cap h3 { font-size: 1.15rem; font-weight: 540; letter-spacing: -.025em; }
+  .worlds__rail { padding-top: .5rem; scrollbar-width: none; }
+  .worlds__rail::-webkit-scrollbar { display: none; }
+  @media (min-width: 960px) {
+    .worlds__rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(.75rem, 1.2vw, 1.25rem); overflow: visible; width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; padding: .5rem 0 0; }
+    .world { width: auto; }
+    .world__cap { flex-direction: column; gap: .2rem; }
+  }
 
   .gcta__grid { display: grid; gap: 2.5rem; }
   @media (min-width: 960px) { .gcta__grid { grid-template-columns: 1.4fr 1fr; align-items: end; } }
