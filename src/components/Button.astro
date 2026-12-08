@@ -1,0 +1,14 @@
+---
+interface Props { href: string; variant?: 'ink' | 'line' | 'paper'; icon?: boolean; class?: string }
+const { href, variant = 'ink', icon = true, class: cls } = Astro.props;
+const label = await Astro.slots.render('default');
+const text = label.replace(/<[^>]+>/g, '').trim();
+---
+<a class:list={['btn', `btn--${variant}`, cls]} href={href}>
+  <span class="btn__label"><span data-label={text}>{text}</span></span>
+  {icon && (
+    <span class="btn__icon" aria-hidden="true">
+      <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  )}
+</a>

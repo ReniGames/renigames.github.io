@@ -1,0 +1,55 @@
+---
+const year = 2026;
+---
+<footer class="footer night">
+  <div class="wrap">
+    <div class="footer__grid">
+      <p class="footer__claim">Hand-crafted puzzle games <em>for your pocket.</em></p>
+      <nav class="footer__cols" aria-label="Footer">
+        <div>
+          <h2 class="footer__h">Studio</h2>
+          <ul>
+            <li><a href="/games/">Games</a></li>
+            <li><a href="/#studio">About</a></li>
+            <li><a href="/#contact">Contact</a></li>
+            <li><a href="/credits/">Credits</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer__h">Legal</h2>
+          <ul>
+            <li><a href="/jelly-home/privacy.html">Jelly Home privacy</a></li>
+            <li><a href="/#privacy">Website privacy</a></li>
+          </ul>
+        </div>
+        <div class="footer__mail">
+          <h2 class="footer__h">Say hi</h2>
+          <ul><li><a href="mailto:renigames.dev@gmail.com">renigames.dev@gmail.com</a></li></ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer__word" aria-hidden="true" data-word>ReniGames</p>
+    <div class="footer__legal">
+      <p>© {year} ReniGames</p>
+      <p>Google Play is a trademark of Google LLC.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-top: clamp(5rem, 10vw, 8rem); padding-bottom: env(safe-area-inset-bottom); overflow: hidden; }
+  .footer__grid { display: grid; gap: 3.5rem; }
+  @media (min-width: 900px) { .footer__grid { grid-template-columns: 1fr 1.2fr; } }
+  .footer__claim { max-width: 16ch; font-size: var(--t-2); font-weight: 540; line-height: 1.05; letter-spacing: -.035em; }
+  .footer__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2rem; }
+  @media (min-width: 600px) { .footer__cols { grid-template-columns: 1fr 1fr auto; } }
+  .footer__h { margin-bottom: 1rem; font-size: var(--t-sm); font-weight: 500; letter-spacing: 0; color: var(--on-night-muted); }
+  .footer__cols ul { display: grid; gap: .5rem; }
+  .footer__cols a { font-weight: 500; text-decoration: none; transition: opacity .3s; }
+  .footer__cols a:hover { opacity: .6; }
+  .footer__mail { grid-column: 1 / -1; }
+  .footer__mail a { white-space: nowrap; }
+  @media (min-width: 600px) { .footer__mail { grid-column: auto; } }
+  .footer__word { margin: clamp(4rem, 9vw, 7rem) 0 0; font-size: clamp(3.5rem, 18vw, 19.5rem); font-weight: 600; line-height: .78; letter-spacing: -.07em; white-space: nowrap; text-align: center; }
+  .footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 2rem; margin-top: 2rem; border-top: 1px solid rgb(244 241 234 / .14); color: var(--on-night-muted); font-size: var(--t-sm); }
+</style>

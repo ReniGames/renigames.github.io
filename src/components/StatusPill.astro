@@ -1,0 +1,8 @@
+---
+interface Props { status: 'in-development' | 'coming-soon' | 'released'; platforms?: string[] }
+const { status, platforms = [] } = Astro.props;
+const store = platforms.includes('Android') ? 'Google Play' : 'stores';
+const text = { 'in-development': 'In development', 'coming-soon': `Coming soon to ${store}`, released: `Out now on ${store}` }[status];
+const cls = { 'in-development': 'status--dev', 'coming-soon': '', released: 'status--live' }[status];
+---
+<span class:list={['status', cls]}>{text}</span>

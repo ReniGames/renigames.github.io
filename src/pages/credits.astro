@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+const attributed = [
+  { name: 'Cartoon Forest 2D Backgrounds', url: 'https://opengameart.org/content/cartoon-forest-2d-backgrounds', author: 'CraftPix.net', license: 'OGA-BY 3.0', licenseUrl: 'https://opengameart.org/content/oga-by-30-faq', where: 'Dusk forest layers on game pages, Twisty Woods and Mystic Grove worlds, screenshots' },
+  { name: 'Cartoon Vertical Game Backgrounds', url: 'https://opengameart.org/node/70622', author: 'CraftPix.net', license: 'OGA-BY 3.0', licenseUrl: 'https://opengameart.org/content/oga-by-30-faq', where: 'World cards, screenshots and Jelly Home artwork (some recolored)' },
+  { name: 'Crisp Juice Free', url: 'https://github.com/Anipixels/crisp-juice-free', author: 'Anipixels', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', where: 'Burst and confetti effects in screenshots' },
+];
+const cc0 = [
+  { name: 'Free Cute Jelly Sprites', url: 'https://www.gameart2d.com/jelly-squash-free-sprites.html', author: 'GameArt2D', where: 'Every jelly and Gloomy on this site, app icons and favicon (some recolored)' },
+  { name: 'Free Candy Buttons', url: 'https://www.gameart2d.com/free-candy-buttons.html', author: 'GameArt2D', where: 'Game buttons in screenshots' },
+  { name: 'Free Bubble Game Button Pack', url: 'https://www.gameart2d.com/free-bubble-game-button-pack.html', author: 'GameArt2D', where: 'Buttons and level bubbles in screenshots' },
+  { name: 'Particle Pack', url: 'https://kenney.nl/assets/particle-pack', author: 'Kenney', where: 'Sparkles in screenshots' },
+];
+---
+<Base title="Credits | ReniGames" description="The free art, fonts and code behind the ReniGames website and Jelly Home, with authors and licenses.">
+  <section class="section credits">
+    <div class="wrap prose">
+      <p class="eyebrow"><span class="eyebrow__n">—</span> Credits</p>
+      <h1 class="h2" data-lines><span>Thank you to</span><span>the <em>artists.</em></span></h1>
+      <p class="lede">ReniGames is built with free art, fonts and code shared by generous creators. This page lists what appears on this website and its license.</p>
+
+      <h2 class="h3">Attribution required</h2>
+      <div class="table"><table>
+        <thead><tr><th scope="col">Asset</th><th scope="col">Author</th><th scope="col">License</th><th scope="col">Where</th></tr></thead>
+        <tbody>{attributed.map((a) => <tr><td><a href={a.url}>{a.name}</a></td><td>{a.author}</td><td><a href={a.licenseUrl}>{a.license}</a></td><td>{a.where}</td></tr>)}</tbody>
+      </table></div>
+
+      <h2 class="h3">Public domain (CC0), credited with thanks</h2>
+      <div class="table"><table>
+        <thead><tr><th scope="col">Asset</th><th scope="col">Author</th><th scope="col">Where</th></tr></thead>
+        <tbody>{cc0.map((a) => <tr><td><a href={a.url}>{a.name}</a></td><td>{a.author}</td><td>{a.where}</td></tr>)}</tbody>
+      </table></div>
+
+      <h2 class="h3">Fonts and code</h2>
+      <p><a href="https://github.com/vercel/geist-font">Geist</a> and <a href="https://github.com/Instrument/instrument-serif">Instrument Serif</a>, both under the SIL Open Font License 1.1 (<a href="/licenses/Geist-OFL.txt">Geist</a>, <a href="/licenses/InstrumentSerif-OFL.txt">Instrument Serif</a>), served from this site. Built with <a href="https://astro.build">Astro</a> (MIT), <a href="https://gsap.com">GSAP</a> (GSAP Standard License) and <a href="https://lenis.darkroom.engineering">Lenis</a> (MIT).</p>
+
+      <h2 class="h3">Games</h2>
+      <p>Each game credits its own music and sounds in its Credits screen. Google Play is a trademark of Google LLC.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .credits { padding-top: calc(var(--nav-h) + clamp(3rem, 8vw, 6rem)); }
+  .prose { max-width: 900px; }
+  .prose .lede { margin-top: 1.4rem; }
+  .prose h2 { margin: 3.4rem 0 1.2rem; }
+  .prose p { color: var(--muted); }
+  .prose a { font-weight: 550; text-underline-offset: 3px; }
+  .table { overflow-x: auto; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); background: var(--white); }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { padding: .95rem 1.1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { font-weight: 550; color: var(--ink); background: var(--paper-2); }
+  td { color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+</style>

@@ -1,0 +1,345 @@
+---
+import { Image, Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import StatusPill from '../components/StatusPill.astro';
+import red from '../assets/brand/jelly-0.png';
+import blue from '../assets/brand/jelly-1.png';
+import yellow from '../assets/brand/jelly-2.png';
+import green from '../assets/brand/jelly-3.png';
+import purple from '../assets/brand/jelly-4.png';
+import orange from '../assets/brand/jelly-5.png';
+
+const games = (await getCollection('games')).sort((a, b) => a.data.order - b.data.order);
+const featured = games.find((g) => g.data.featured) ?? games[0];
+const f = featured.data;
+const ticker = [
+  { w: 'Slide', img: red }, { w: 'Mix', img: blue, em: true }, { w: 'Squish', img: yellow }, { w: 'Solve', img: green, em: true },
+];
+---
+<Base
+  title="ReniGames: independent studio crafting puzzle games for mobile"
+  description="ReniGames is an independent studio crafting colorful, hand-made puzzle games for mobile. Our first title, Jelly Home, is coming soon to Google Play."
+>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero__top" data-reveal>
+        <span>Independent game studio</span>
+        <span class="muted">Mobile first · Since 2026</span>
+      </div>
+      <h1 id="hero-title" class="display hero__title" data-lines>
+        <span>Puzzle games</span>
+        <span>worth <em>keeping.</em></span>
+      </h1>
+      <div class="hero__foot">
+        <p class="lede" data-reveal>We craft colorful, hand-made puzzle games for your phone. Easy to pick up, satisfying to master and polished down to the last squish.</p>
+        <div class="hero__actions" data-reveal>
+          <Button href="/games/">Explore our games</Button>
+          <Button href={`/${featured.id}/`} variant="line" icon={false}>Meet {f.title}</Button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage: cinematic scene that opens to full width as you scroll -->
+    <div class="stage-wrap">
+      <a class="stage" href={`/${featured.id}/`} data-stage aria-label={`${f.title}: ${f.tagline}`}>
+        <div class="stage__layer" data-depth="0.08" aria-hidden="true">
+          {f.heroBack && <Image src={f.heroBack} alt="" widths={[960, 1600, 2276]} sizes="100vw" format="webp" loading="eager" fetchpriority="high" />}
+        </div>
+        <div class="stage__layer stage__layer--front" data-depth="0.18" aria-hidden="true">
+          {f.heroFront && <Image src={f.heroFront} alt="" widths={[960, 1600, 2276]} sizes="100vw" format="webp" loading="eager" />}
+        </div>
+        <div class="stage__cast" data-depth="0.3" aria-hidden="true">
+          <Image class="c c1" src={red} alt="" widths={[180, 360]} sizes="12vw" data-float />
+          <Image class="c c2" src={blue} alt="" widths={[200, 400]} sizes="14vw" data-float />
+          <Image class="c c3" src={yellow} alt="" widths={[160, 320]} sizes="10vw" data-float />
+          <Image class="c c4" src={green} alt="" widths={[180, 360]} sizes="12vw" data-float />
+          <Image class="c c5" src={purple} alt="" widths={[140, 280]} sizes="9vw" data-float />
+        </div>
+        <div class="stage__shade" aria-hidden="true"></div>
+        <div class="stage__caption">
+          <Image class="stage__icon" src={f.icon} alt="" widths={[96, 192]} sizes="56px" />
+          <div>
+            <p class="stage__kicker">Our first game</p>
+            <p class="stage__title">{f.title}<span>{f.subtitle}</span></p>
+          </div>
+        </div>
+        <span class="stage__status"><StatusPill status={f.status} platforms={f.platforms} /></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="section statement" aria-labelledby="statement-title">
+    <div class="wrap statement__grid">
+      <p class="eyebrow"><span class="eyebrow__n">01</span> Our approach</p>
+      <h2 id="statement-title" class="sr-only">Our approach</h2>
+      <p class="statement__text" data-fill>
+        Every game starts with a feeling: the squish of a jelly, the click of a solved puzzle. Then we polish it, tap by tap, until it is hard to put down.
+      </p>
+    </div>
+  </section>
+
+  <!-- FEATURED STORY -->
+  <section id="featured" class="story" data-story aria-labelledby="story-title">
+    <div class="story__bg" data-story-bg aria-hidden="true"></div>
+    <div class="wrap story__grid">
+      <div class="story__copy">
+        <p class="eyebrow"><span class="eyebrow__n">02</span> Featured game</p>
+        <h2 id="story-title" class="h2" data-lines><span>{f.title}</span></h2>
+        <p class="story__sub"><em>{f.subtitle}</em></p>
+        <ol class="story__steps">
+          {f.screenshots.map((s, i) => (
+            <li class="step" data-step data-tint={s.tint}>
+              <span class="step__n num">{String(i + 1).padStart(2, '0')}</span>
+              <div class="step__body">
+                <h3>{s.caption}</h3>
+                <p>{s.text}</p>
+              </div>
+              <Picture class="step__shot" src={s.src} formats={['avif']} fallbackFormat="webp" widths={[360, 720]} sizes="78vw" alt={s.alt} loading="lazy" />
+            </li>
+          ))}
+        </ol>
+        <div class="story__actions">
+          <Button href={`/${featured.id}/`}>Discover {f.title}</Button>
+          <StatusPill status={f.status} platforms={f.platforms} />
+        </div>
+      </div>
+      <div class="story__stage" aria-hidden="true">
+        <div class="device" data-device>
+          <div class="device__screen">
+            {f.screenshots.map((s, i) => (
+              <Picture class="device__shot" src={s.src} formats={['avif']} fallbackFormat="webp" widths={[360, 720]} sizes="340px" alt="" loading={i === 0 ? 'eager' : 'lazy'} data-screen />
+            ))}
+          </div>
+        </div>
+        <div class="story__count num"><span data-story-i>01</span> / {String(f.screenshots.length).padStart(2, '0')}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      {[0, 1, 2, 3].map(() => ticker.map((t) => (
+        <span class="ticker__item">{t.em ? <em>{t.w}</em> : t.w}<Image src={t.img} alt="" width={76} /></span>
+      )))}
+    </div>
+  </div>
+
+  <!-- GAMES INDEX -->
+  <section id="games" class="section games night" aria-labelledby="games-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow__n">03</span> Games</p>
+      <div class="games__head">
+        <h2 id="games-title" class="h2" data-lines><span>Our games</span></h2>
+        <p class="lede">Jelly Home is our first. Every title that follows gets the same care: real art, a juicy feel and puzzles that respect your time.</p>
+      </div>
+      <ol class="index" data-index>
+        {games.map((g, i) => (
+          <li class="index__row" data-preview={`p-${g.id}`}>
+            <a href={`/${g.id}/`} class="index__link">
+              <span class="index__n num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="index__title">{g.data.title}</span>
+              <span class="index__meta">{g.data.genres.join(', ')} · {g.data.platforms.join(', ')}</span>
+              <span class="index__status"><StatusPill status={g.data.status} platforms={g.data.platforms} /></span>
+              <span class="index__arrow" aria-hidden="true">→</span>
+            </a>
+            <Picture class="index__thumb" src={g.data.cover} formats={['avif']} fallbackFormat="webp" widths={[480, 960]} sizes="(min-width: 900px) 420px, 90vw" alt="" loading="lazy" />
+          </li>
+        ))}
+        <li class="index__row index__row--soon">
+          <div class="index__link">
+            <span class="index__n num">{String(games.length + 1).padStart(2, '0')}</span>
+            <span class="index__title"><em>Untitled</em></span>
+            <span class="index__meta">Puzzle · Mobile</span>
+            <span class="index__status"><StatusPill status="in-development" /></span>
+            <span class="index__arrow" aria-hidden="true"></span>
+          </div>
+        </li>
+      </ol>
+      <div class="games__foot"><Button href="/games/" variant="line" icon={false}>View all games</Button></div>
+    </div>
+    <div class="preview" data-preview-float aria-hidden="true">
+      {games.map((g) => <Picture id={`p-${g.id}`} class="preview__img" src={g.data.cover} formats={['avif']} fallbackFormat="webp" widths={[480, 960]} sizes="440px" alt="" loading="eager" decoding="async" />)}
+    </div>
+  </section>
+
+  <!-- STUDIO -->
+  <section id="studio" class="section studio" aria-labelledby="studio-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow__n">04</span> Studio</p>
+      <div class="studio__grid">
+        <h2 id="studio-title" class="h2" data-lines><span>A small studio</span><span>with a <em>high bar.</em></span></h2>
+        <div class="studio__copy">
+          <p class="lede" data-reveal>ReniGames is independent and Android-first. We would rather ship one great game than ten forgettable ones, and we hold every release to the same three rules.</p>
+          <ol class="rules">
+            <li class="rule" data-reveal><span class="num">01</span><div><h3>Polish from the first tap</h3><p>Characterful art, a calm palette, sound that fits, and motion that stays smooth on modest phones.</p></div></li>
+            <li class="rule" data-reveal><span class="num">02</span><div><h3>Fair, clever puzzles</h3><p>Ideas arrive one at a time, and every level is checked by a solver before it ships.</p></div></li>
+            <li class="rule" data-reveal><span class="num">03</span><div><h3>Respect for players</h3><p>No account, plays offline, progress stays on your device and rewarded videos are always optional.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow__n">05</span> Contact</p>
+      <h2 id="contact-title" class="display contact__title" data-lines><span>Let's <em>talk.</em></span></h2>
+      <div class="contact__row">
+        <p class="lede" data-reveal>Players, press, partners and publishers. We read every message and reply within a few days.</p>
+        <div class="contact__mail" data-reveal>
+          <a class="contact__email" href="mailto:renigames.dev@gmail.com">renigames.dev@gmail.com</a>
+          <button class="btn btn--line" type="button" data-copy="renigames.dev@gmail.com"><span class="btn__label"><span data-label="Copy">Copy</span></span></button>
+          <span class="contact__status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section id="privacy" class="privacy" aria-labelledby="privacy-title">
+    <div class="wrap privacy__grid">
+      <h2 id="privacy-title" class="privacy__h">Privacy</h2>
+      <p class="muted">This website sets no cookies and runs no analytics or trackers. Fonts and images are served from this site. Each game has its own policy:{' '}
+        {games.map((g, i) => <>{i > 0 && ', '}<a class="link" href={g.data.privacyUrl}>{g.data.title}</a></>)}.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* hero */
+  .hero { padding-top: calc(var(--nav-h) + clamp(2rem, 6vw, 5rem)); }
+  .hero__top { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1.2rem; margin-bottom: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--line); font-size: var(--t-sm); font-weight: 500; }
+  .hero__title > :global(span) { display: block; }
+  .hero__foot { display: grid; gap: 2rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+  @media (min-width: 900px) { .hero__foot { grid-template-columns: 1fr auto; align-items: end; } }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+  .stage-wrap { margin-top: clamp(3rem, 7vw, 6rem); padding-inline: var(--gutter); }
+  .stage {
+    position: relative; display: block; overflow: hidden; isolation: isolate; color: #fff; text-decoration: none;
+    height: clamp(460px, 82vh, 900px); border-radius: var(--r-lg); background: #241a3a; transform-origin: 50% 0;
+  }
+  .stage__layer { position: absolute; inset: -8% -4% -4%; z-index: -3; will-change: transform; }
+  .stage__layer :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+  .stage__layer--front { z-index: -2; inset: auto -4% -6%; height: 100%; }
+  .stage__layer--front :global(img) { object-position: 50% 100%; }
+  .stage__cast { position: absolute; inset: 0; z-index: -1; will-change: transform; }
+  .stage__cast :global(.c) { position: absolute; bottom: 14%; height: auto; filter: drop-shadow(0 28px 22px rgb(0 0 0 / .45)); }
+  .stage__cast :global(.c1) { left: 18%; width: clamp(70px, 11vw, 180px); bottom: 17%; }
+  .stage__cast :global(.c2) { left: 36%; width: clamp(82px, 13vw, 210px); bottom: 10%; }
+  .stage__cast :global(.c3) { left: 55%; width: clamp(60px, 9vw, 150px); bottom: 19%; }
+  .stage__cast :global(.c4) { left: 69%; width: clamp(70px, 11vw, 180px); bottom: 12%; }
+  .stage__cast :global(.c5) { left: 50%; width: clamp(46px, 7vw, 120px); bottom: 42%; }
+  @media (max-width: 700px) {
+    .stage__cast :global(.c1) { left: 4%; } .stage__cast :global(.c2) { left: 28%; } .stage__cast :global(.c3) { left: 56%; }
+    .stage__cast :global(.c4) { left: 74%; } .stage__cast :global(.c5) { left: 44%; bottom: 36%; }
+  }
+  .stage__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(15 13 20 / .1), transparent 40%, rgb(15 13 20 / .55)); pointer-events: none; }
+  .stage__caption { position: absolute; left: clamp(1.2rem, 3vw, 2.5rem); bottom: clamp(1.2rem, 3vw, 2.5rem); display: flex; align-items: center; gap: 1rem; }
+  .stage__caption :global(.stage__icon) { width: 56px; height: 56px; border-radius: 15px; box-shadow: 0 10px 30px rgb(0 0 0 / .35); }
+  .stage__kicker { font-size: var(--t-sm); opacity: .75; }
+  .stage__title { font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); font-weight: 560; letter-spacing: -.035em; line-height: 1.1; }
+  .stage__title span { margin-left: .6rem; font-family: var(--serif); font-style: italic; font-weight: 400; opacity: .85; }
+  .stage__status { position: absolute; right: clamp(1.2rem, 3vw, 2.5rem); bottom: clamp(1.4rem, 3vw, 2.7rem); }
+  .stage__status :global(.status) { color: #fff; }
+  @media (max-width: 700px) { .stage__status { top: 1.2rem; bottom: auto; right: 1.2rem; } .stage__title span { display: block; margin: 0; } }
+
+  /* statement */
+  .statement__text { max-width: 26ch; font-size: var(--t-3); font-weight: 520; line-height: 1.06; letter-spacing: -.045em; }
+  @media (min-width: 900px) { .statement__text { margin-left: 25%; } }
+
+  /* story */
+  .story { position: relative; padding-block: clamp(5rem, 10vw, 8rem); }
+  .story__bg { position: absolute; inset: 0; z-index: -1; background: var(--paper-2); transition: background-color .9s var(--ease); }
+  .story__sub { margin-top: .5rem; font-size: var(--t-2); color: var(--muted); }
+  .story__steps { margin-top: 3rem; border-top: 1px solid var(--line); }
+  .step { display: grid; grid-template-columns: 3rem 1fr; gap: .2rem 1rem; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+  .step__n { padding-top: .25rem; font-size: var(--t-sm); color: var(--muted); }
+  .step h3 { font-size: 1.35rem; font-weight: 540; letter-spacing: -.03em; }
+  .step p { margin-top: .35rem; color: var(--muted); }
+  .step > :global(picture) { grid-column: 1 / -1; margin-top: 1.2rem; }
+  .step :global(img.step__shot) { width: min(76vw, 330px); margin-inline: auto; border-radius: 28px; box-shadow: 0 40px 70px -35px rgb(15 13 20 / .55), 0 0 0 7px var(--ink); }
+  .story__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; margin-top: 2.5rem; }
+  .story__stage { display: none; }
+
+  @media (min-width: 960px) {
+    .story { min-height: 100vh; display: grid; align-items: center; padding-block: calc(var(--nav-h) + 1.5rem) 2rem; }
+    .story__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 7rem); align-items: center; }
+    .story__steps { margin-top: 2rem; }
+    .step { padding: 1rem 0; opacity: .4; transition: opacity .6s var(--ease); }
+    .step > :global(picture) { display: none; }
+    .step p { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .7s var(--ease), opacity .5s; }
+    .step:global(.is-active) { opacity: 1; }
+    .step:global(.is-active) p { max-height: 4.5em; opacity: 1; }
+    .story__stage { position: relative; display: grid; justify-items: center; gap: 1.4rem; }
+    .device { height: min(74vh, 760px); aspect-ratio: 9 / 19; padding: 11px; border-radius: 54px; background: var(--ink); box-shadow: 0 60px 100px -50px rgb(15 13 20 / .7), inset 0 0 0 1.5px rgb(255 255 255 / .12); }
+    .device__screen { position: relative; height: 100%; border-radius: 44px; overflow: hidden; background: #000; }
+    .device__screen :global(picture) { position: absolute; inset: 0; }
+    .device__screen :global(img) { width: 100%; height: 100%; object-fit: cover; }
+    .device__screen :global(picture:not(:first-child) img) { opacity: 0; }
+    .story__count { font-size: var(--t-sm); color: var(--muted); }
+  }
+  .story:global(.is-static) .step, :global(html:not(.js)) .step { opacity: 1; }
+  .story:global(.is-static) .step p, :global(html:not(.js)) .step p { max-height: none; opacity: 1; }
+
+  /* games */
+  .games__head { display: grid; gap: 1.5rem; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+  @media (min-width: 900px) { .games__head { grid-template-columns: 1fr 1fr; align-items: end; } }
+  .index { border-top: 1px solid rgb(244 241 234 / .16); }
+  .index__row { border-bottom: 1px solid rgb(244 241 234 / .16); }
+  .index__link { display: grid; grid-template-columns: 2.5rem 1fr auto; align-items: center; gap: .4rem 1rem; padding: clamp(1.4rem, 3vw, 2.2rem) 0; text-decoration: none; }
+  .index__n { color: var(--on-night-muted); font-size: var(--t-sm); }
+  .index__title { font-size: clamp(2rem, 1.2rem + 3.6vw, 4.75rem); font-weight: 540; letter-spacing: -.05em; line-height: 1; transition: transform .7s var(--ease); }
+  .index__meta { grid-column: 2; color: var(--on-night-muted); font-size: var(--t-sm); }
+  .index__status { grid-column: 2; }
+  .index__arrow { grid-column: 3; grid-row: 1; font-size: 1.6rem; transition: transform .7s var(--ease); }
+  .index__row :global(img.index__thumb) { margin-bottom: 1.6rem; border-radius: 14px; }
+  a.index__link:hover .index__title { transform: translateX(.6rem); }
+  a.index__link:hover .index__arrow { transform: translateX(.4rem) rotate(-45deg); }
+  .index__row--soon .index__title { color: var(--on-night-muted); }
+  @media (min-width: 900px) {
+    .index__link { grid-template-columns: 4rem 1.4fr 1fr 1fr 3rem; }
+    .index__meta, .index__status { grid-column: auto; }
+    .index__arrow { grid-column: auto; grid-row: auto; justify-self: end; }
+    .index__row :global(.index__thumb) { display: none; }
+  }
+  .games__foot { margin-top: 3rem; }
+  .preview { position: fixed; left: 0; top: 0; z-index: 40; width: 420px; aspect-ratio: 1024 / 500; border-radius: 16px; overflow: hidden; pointer-events: none; opacity: 0; transform: scale(.85); box-shadow: 0 40px 80px -30px rgb(0 0 0 / .7); }
+  .preview :global(picture) { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
+  .preview :global(picture.is-on) { opacity: 1; }
+  .preview :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (hover: none), (max-width: 899px) { .preview { display: none; } }
+
+  /* studio */
+  .studio__grid { display: grid; gap: 3rem; }
+  @media (min-width: 960px) { .studio__grid { grid-template-columns: 1fr 1fr; gap: 6rem; } }
+  .rules { margin-top: 3rem; border-top: 1px solid var(--line); }
+  .rule { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
+  .rule > span { padding-top: .3rem; color: var(--muted); font-size: var(--t-sm); }
+  .rule h3 { font-size: 1.4rem; font-weight: 540; letter-spacing: -.03em; }
+  .rule p { margin-top: .4rem; color: var(--muted); }
+
+  /* contact */
+  .contact { padding-top: clamp(2rem, 5vw, 4rem); }
+  .contact__title { font-size: clamp(4rem, 2rem + 12vw, 15rem); }
+  .contact__row { display: grid; gap: 2rem; margin-top: clamp(2rem, 5vw, 4rem); padding-top: 2rem; border-top: 1px solid var(--line); }
+  @media (min-width: 900px) { .contact__row { grid-template-columns: 1fr 1.2fr; align-items: start; } }
+  .contact__mail { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; }
+  .contact__email { position: relative; font-size: clamp(1.5rem, 1rem + 2.2vw, 3rem); font-weight: 540; letter-spacing: -.04em; text-decoration: none; overflow-wrap: anywhere; }
+  .contact__email::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: currentColor; transform-origin: left; transition: transform .7s var(--ease); }
+  .contact__email:hover::after { transform: scaleX(0); transform-origin: right; }
+  .contact__status { flex-basis: 100%; min-height: 1.4em; font-size: var(--t-sm); color: var(--muted); }
+
+  .privacy { padding-bottom: clamp(4rem, 8vw, 6rem); }
+  .privacy__grid { display: grid; gap: 1rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  @media (min-width: 900px) { .privacy__grid { grid-template-columns: 1fr 1.2fr; } }
+  .privacy__h { font-size: var(--t-sm); font-weight: 500; letter-spacing: 0; }
+  .privacy p { max-width: 52ch; }
+</style>
